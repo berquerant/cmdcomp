@@ -9,6 +9,7 @@ import (
 	cmdmcp "github.com/berquerant/cmdcomp/pkg/mcp"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func parseResult[T any](t *testing.T, res *sdk.CallToolResult) T {
@@ -50,6 +51,44 @@ func setupTestSession(t *testing.T, ctx context.Context, srv *cmdmcp.Server) *sd
 func TestMCPServer(t *testing.T) {
 	ctx := context.Background()
 	srv := cmdmcp.NewServer(&config.Config{})
+
+	t.Run("list tools annotations", func(t *testing.T) {
+		session := setupTestSession(t, ctx, srv)
+		res, err := session.ListTools(ctx, nil)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+
+		wantAnnotations := map[string]*sdk.ToolAnnotations{
+			"cmdcomp_diff": {
+				ReadOnlyHint:    false,
+				DestructiveHint: new(true),
+				IdempotentHint:  false,
+				OpenWorldHint:   new(true),
+			},
+			"cmdcomp_dryrun": {
+				ReadOnlyHint:   true,
+				IdempotentHint: true,
+				OpenWorldHint:  new(false),
+			},
+			"cmdcomp_list_presets": {
+				ReadOnlyHint:   true,
+				IdempotentHint: true,
+				OpenWorldHint:  new(false),
+			},
+		}
+
+		gotTools := make(map[string]*sdk.Tool, len(res.Tools))
+		for _, tool := range res.Tools {
+			gotTools[tool.Name] = tool
+		}
+		assert.Len(t, gotTools, len(wantAnnotations))
+		for name, want := range wantAnnotations {
+			tool, ok := gotTools[name]
+			if assert.True(t, ok, "expected tool %s", name) {
+				assert.Equal(t, want, tool.Annotations, "annotations mismatch for %s", name)
+			}
+		}
+	})
 
 	t.Run("list presets", func(t *testing.T) {
 		session := setupTestSession(t, ctx, srv)
