@@ -96,20 +96,36 @@ func NewServer(baseConfig *config.Config) *Server {
 	return srv
 }
 
+func readOnlyToolAnnotations() *sdk.ToolAnnotations {
+	return &sdk.ToolAnnotations{
+		ReadOnlyHint:   true,
+		IdempotentHint: true,
+		OpenWorldHint:  new(false),
+	}
+}
+
 func (s *Server) registerTools() {
 	sdk.AddTool(s.server, &sdk.Tool{
 		Name:        "cmdcomp_diff",
 		Description: "Compare the stdout of two commands or snapshots with optional preprocessing and customizable diff tool.",
+		Annotations: &sdk.ToolAnnotations{
+			ReadOnlyHint:    false,
+			DestructiveHint: new(true),
+			IdempotentHint:  false,
+			OpenWorldHint:   new(true),
+		},
 	}, s.handleDiff)
 
 	sdk.AddTool(s.server, &sdk.Tool{
 		Name:        "cmdcomp_dryrun",
 		Description: "Generate an executable bash script capturing the full execution pipeline without executing commands.",
+		Annotations: readOnlyToolAnnotations(),
 	}, s.handleDryRun)
 
 	sdk.AddTool(s.server, &sdk.Tool{
 		Name:        "cmdcomp_list_presets",
 		Description: "List available presets from built-in configurations and config files.",
+		Annotations: readOnlyToolAnnotations(),
 	}, s.handleListPresets)
 }
 
