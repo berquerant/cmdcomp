@@ -1,7 +1,5 @@
 cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
-github.com/berquerant/execx v0.14.0 h1:vB+QZvDHJBzKnSS2dnGF/gL4CUSWQLwO4sgkglJIQxg=
-github.com/berquerant/execx v0.14.0/go.mod h1:naiJDcFPwOC2wXbUNoQfTLCqiwe/SxPA3FEy0Dkt68o=
 github.com/berquerant/structconfig v0.13.0 h1:Ic2vQecRAFFRcOZRL8ks94jecJo9muALOPWzKE/+tPo=
 github.com/berquerant/structconfig v0.13.0/go.mod h1:Dte98VLekA9Zse93TFqrODXK0y6RmAJ9HFIx5UvATFk=
 github.com/census-instrumentation/opencensus-proto v0.2.1/go.mod h1:f6KPmirojxKA12rnyqOA5BBL4O983OfeGPqjHWSTneU=
