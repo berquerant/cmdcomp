@@ -9,8 +9,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-
-	ex "github.com/berquerant/execx"
 )
 
 type Cmd struct {
@@ -121,7 +119,7 @@ func (p *Pipeline) Run(ctx context.Context) error {
 		}
 		xs[i] = x
 	}
-	cmd, err := ex.NewPipedCmd(xs...)
+	cmd, err := newPipedCmd(xs...)
 	if err != nil {
 		return err
 	}
@@ -134,11 +132,11 @@ func (p *Pipeline) Run(ctx context.Context) error {
 	defer stdout.Close()
 
 	p.path = stdoutFile.Path()
-	cmd.Stdin = p.stdin
-	cmd.Stdout = stdout
-	cmd.Stderr = os.Stderr
+	cmd.stdin = p.stdin
+	cmd.stdout = stdout
+	cmd.stderr = os.Stderr
 
-	if err := cmd.Start(ctx); err != nil {
+	if err := cmd.Start(); err != nil {
 		return err
 	}
 	return cmd.Wait()
