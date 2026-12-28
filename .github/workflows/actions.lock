@@ -4,4 +4,5 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/release.yml': []
+    '.github/workflows/sync-notice.yml': []
     '.github/workflows/test.yml': []
